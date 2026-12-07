@@ -139,9 +139,9 @@
             <h2 id="p10">10. Contact</h2>
             <p>
                 <strong>AvianEdu</strong> — a venture of Aviansys Technologies Private Limited<br>
-                Privacy queries: <a href="mailto:privacy@avianedu.in">privacy@avianedu.in</a><br>
-                General queries: <a href="mailto:hello@avianedu.in">hello@avianedu.in</a> ·
-                <a href="tel:+919876543210">+91 98765 43210</a>
+                <!-- Privacy queries: <a href="mailto:privacy@avianedu.in">privacy@avianedu.in</a><br> -->
+                <!-- General queries: <a href="mailto:hello@avianedu.in">hello@avianedu.in</a> · -->
+                <!-- <a href="tel:+919876543210">+91 98765 43210</a> -->
             </p>
         </div>
     </div>

@@ -138,7 +138,7 @@
             <p>
                 We may update these terms from time to time; the "last updated" date at the top reflects the
                 latest revision. Continued use of the site after changes constitutes acceptance of them.
-                Questions? Write to <a href="mailto:hello@avianedu.in">hello@avianedu.in</a>.
+                <!-- Questions? Write to <a href="mailto:hello@avianedu.in">hello@avianedu.in</a>. -->
             </p>
 
         </div>

@@ -110,7 +110,7 @@
                 <span class="icon-badge"><i data-lucide="mail"></i></span>
                 <div>
                     <h4>Email</h4>
-                    <a href="mailto:hello@avianedu.in">hello@avianedu.in</a>
+                    <!-- <a href="mailto:hello@avianedu.in">hello@avianedu.in</a> -->
                     <p class="muted" style="font-size:.85rem">Samples, quotes &amp; partnerships</p>
                 </div>
             </div>
