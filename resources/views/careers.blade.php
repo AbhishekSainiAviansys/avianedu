@@ -101,7 +101,7 @@
         </div>
 
         <div class="reveal">
-            <div class="job-card">
+            <!-- <div class="job-card">
                 <div>
                     <h3>Content Author — Physics</h3>
                     <div class="job-meta">
@@ -109,11 +109,11 @@
                         <span class="tag tag--ghost">Remote</span>
                         <span class="tag tag--ghost">Classes 11–12</span>
                     </div>
-                </div>
-                <a href="mailto:careers@avianedu.in?subject=Application%20-%20Content%20Author%20Physics" class="btn btn-outline">Apply <i data-lucide="arrow-up-right"></i></a>
-            </div>
+                </div> -->
+                <!-- <a href="mailto:careers@avianedu.in?subject=Application%20-%20Content%20Author%20Physics" class="btn btn-outline">Apply <i data-lucide="arrow-up-right"></i></a> -->
+            <!-- </div> -->
 
-            <div class="job-card">
+            <!-- <div class="job-card">
                 <div>
                     <h3>Senior Mock Paper Designer — Mathematics</h3>
                     <div class="job-meta">
@@ -122,10 +122,10 @@
                         <span class="tag tag--ghost">3+ yrs</span>
                     </div>
                 </div>
-                <a href="mailto:careers@avianedu.in?subject=Application%20-%20Senior%20Mock%20Paper%20Designer" class="btn btn-outline">Apply <i data-lucide="arrow-up-right"></i></a>
-            </div>
+                 <a href="mailto:careers@avianedu.in?subject=Application%20-%20Senior%20Mock%20Paper%20Designer" class="btn btn-outline">Apply <i data-lucide="arrow-up-right"></i></a>
+             </div> -->
 
-            <div class="job-card">
+            <!-- <div class="job-card">
                 <div>
                     <h3>Academic QC Reviewer — Biology</h3>
                     <div class="job-meta">
@@ -133,9 +133,9 @@
                         <span class="tag tag--ghost">Remote</span>
                         <span class="tag tag--ghost">NEET pattern</span>
                     </div>
-                </div>
-                <a href="mailto:careers@avianedu.in?subject=Application%20-%20Academic%20QC%20Reviewer" class="btn btn-outline">Apply <i data-lucide="arrow-up-right"></i></a>
-            </div>
+                </div> -->
+                <!-- <a href="mailto:careers@avianedu.in?subject=Application%20-%20Academic%20QC%20Reviewer" class="btn btn-outline">Apply <i data-lucide="arrow-up-right"></i></a> -->
+            <!-- </div>
 
             <div class="job-card">
                 <div>
@@ -145,11 +145,11 @@
                         <span class="tag tag--ghost">Field + remote</span>
                         <span class="tag tag--ghost">Travel 20%</span>
                     </div>
-                </div>
-                <a href="mailto:careers@avianedu.in?subject=Application%20-%20Partnerships%20Manager" class="btn btn-outline">Apply <i data-lucide="arrow-up-right"></i></a>
-            </div>
+                </div> -->
+                <!-- <a href="mailto:careers@avianedu.in?subject=Application%20-%20Partnerships%20Manager" class="btn btn-outline">Apply <i data-lucide="arrow-up-right"></i></a> -->
+            <!-- </div> -->
 
-            <div class="job-card">
+            <!-- <div class="job-card">
                 <div>
                     <h3>Laravel / Front-end Developer</h3>
                     <div class="job-meta">
@@ -157,22 +157,22 @@
                         <span class="tag tag--ghost">Remote</span>
                         <span class="tag tag--ghost">Blade · Vue</span>
                     </div>
-                </div>
-                <a href="mailto:careers@avianedu.in?subject=Application%20-%20Developer" class="btn btn-outline">Apply <i data-lucide="arrow-up-right"></i></a>
-            </div>
-        </div>
+                </div> -->
+                <!-- <a href="mailto:careers@avianedu.in?subject=Application%20-%20Developer" class="btn btn-outline">Apply <i data-lucide="arrow-up-right"></i></a> -->
+            <!-- </div> 
+        </div> -->
 
-        <div class="card reveal" style="margin-top:34px;text-align:center;background:var(--surface-2)">
+        <!-- <div class="card reveal" style="margin-top:34px;text-align:center;background:var(--surface-2)">
             <h3>How to apply</h3>
             <p>
                 Mail <strong>careers@avianedu.in</strong> with the role in the subject line, your CV and —
                 for writers — two samples you're proud of. We reply to every application within
                 three working days, even the nos.
-            </p>
-            <a href="mailto:careers@avianedu.in" class="btn btn-primary" style="margin-top:18px">
+            </p> -->
+            <!-- <a href="mailto:careers@avianedu.in" class="btn btn-primary" style="margin-top:18px">
                 careers@avianedu.in <i data-lucide="mail" class="arr"></i>
             </a>
-        </div>
+        </div>-->
     </div>
 </section>
 
