@@ -119,7 +119,7 @@
                 <span class="icon-badge"><i data-lucide="phone"></i></span>
                 <div>
                     <h4>Phone</h4>
-                    <a href="tel:+919876543210">+91 98765 43210</a>
+                    <!-- <a href="tel:+919876543210">+91 98765 43210</a> -->
                     <p class="muted" style="font-size:.85rem">Mon – Sat · 9:30 am – 6:30 pm IST</p>
                 </div>
             </div>
@@ -136,7 +136,7 @@
                 <span class="icon-badge"><i data-lucide="messages-square"></i></span>
                 <div>
                     <h4>Careers</h4>
-                    <a href="mailto:careers@avianedu.in">careers@avianedu.in</a>
+                    <!-- <a href="mailto:careers@avianedu.in">careers@avianedu.in</a> -->
                     <p class="muted" style="font-size:.85rem">Writers, reviewers &amp; developers</p>
                 </div>
             </div>
