@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HomePage;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
     public function home()
     {
-        return view('home');
+        $homePage = HomePage::active();
+        $homeSections = $homePage ? $homePage->sections()->where('is_visible', true)->get() : collect();
+
+        return view('home', compact('homePage', 'homeSections'));
     }
 
     public function heroVideo()

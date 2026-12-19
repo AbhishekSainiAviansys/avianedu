@@ -1,0 +1,3 @@
+<!doctype html>
+<html lang="en" data-theme="blue"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>@yield('title', 'Admin login · AvianEdu')</title><link rel="icon" type="image/svg+xml" href="/img/favicon.svg"><link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/style.css"></head>
+<body class="admin-auth-shell"><main class="admin-auth-card"><a href="{{ route('home') }}" class="admin-auth-brand">@include('partials.logo')</a>@yield('content')<footer>Powered by <strong>Aviansys Technologies</strong></footer></main></body></html>
