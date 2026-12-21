@@ -10,25 +10,27 @@
 /* ---------- 1. BLUE — DEFAULT ------------------------------------------- */
 :root,
 [data-theme="blue"] {
-    --primary: #0a9bd8;            /* brand blue — matches the logo      */
-    --primary-dark: #0779ac;       /* hover / pressed states             */
-    --primary-light: #35b4e6;      /* gradients, highlights              */
-    --primary-soft: #e7f6fd;       /* tinted backgrounds (chips, badges) */
-    --on-primary: #ffffff;         /* text/icon color ON primary         */
+    --primary: #0a9bd8;
+    --primary-choice: #3f51b5; /* brand blue — matches the logo      */
+    --primary-dark: #0779ac; /* hover / pressed states             */
+    --primary-light: #35b4e6; /* gradients, highlights              */
+    --primary-soft: #e7f6fd; /* tinted backgrounds (chips, badges) */
+    --on-primary: #ffffff; /* text/icon color ON primary         */
 
-    --accent: #ffb547;             /* warm pop — used sparingly          */
+    --accent: #ffb547; /* warm pop — used sparingly          */
 
-    --heading: #0e2a3d;            /* h1–h6                              */
-    --text: #46586d;               /* body copy                          */
-    --muted: #7d90a4;              /* small print, captions              */
+    --heading: #0e2a3d; /* h1–h6                              */
+    --text: #46586d; /* body copy                          */
+    --muted: #7d90a4; /* small print, captions              */
 
-    --bg: #ffffff;                 /* page background                    */
-    --surface: #ffffff;            /* cards, panels                      */
-    --surface-2: #f4fafd;          /* alternating section background     */
-    --border: #e3edf4;             /* hairlines, card borders            */
+    --bg: #ffffff; /* page background                    */
+    --surface: #ffffff; /* cards, panels                      */
+    --surface-2: #f4fafd; /* alternating section background     */
+    --surface-3: #3f51b51f; /* subtle card hover effect           */
+    --border: #e3edf4; /* hairlines, card borders            */
 
-    --hero-grad-1: #e9f6fd;        /* hero gradient start                */
-    --hero-grad-2: #ffffff;        /* hero gradient end                  */
+    --hero-grad-1: #e9f6fd; /* hero gradient start                */
+    --hero-grad-2: #ffffff; /* hero gradient end                  */
 
     --header-bg: rgba(255, 255, 255, 0.92);
     --header-border: rgba(14, 42, 61, 0.08);
@@ -37,14 +39,14 @@
     --footer-text: #b9c9d9;
     --footer-heading: #ffffff;
     --footer-link: #cfdce8;
-    --footer-border: rgba(255, 255, 255, 0.10);
+    --footer-border: rgba(255, 255, 255, 0.1);
 
-    --blob-1: rgba(10, 155, 216, 0.16);   /* decorative background blobs */
+    --blob-1: rgba(10, 155, 216, 0.16); /* decorative background blobs */
     --blob-2: rgba(255, 181, 71, 0.16);
 
     --shadow-card: 0 12px 30px rgba(14, 42, 61, 0.08);
     --shadow-pop: 0 22px 45px rgba(14, 42, 61, 0.16);
-    --ring: rgba(10, 155, 216, 0.35);     /* focus outlines               */
+    --ring: rgba(10, 155, 216, 0.35); /* focus outlines               */
 
     color-scheme: light;
 }
@@ -66,6 +68,7 @@
     --bg: #fffafc;
     --surface: #ffffff;
     --surface-2: #fdf1f7;
+    --surface-3: #3f51b517;
     --border: #f6dfea;
 
     --hero-grad-1: #fdeef6;
@@ -78,7 +81,7 @@
     --footer-text: #d4b9cb;
     --footer-heading: #ffffff;
     --footer-link: #e6cfdd;
-    --footer-border: rgba(255, 255, 255, 0.10);
+    --footer-border: rgba(255, 255, 255, 0.1);
 
     --blob-1: rgba(236, 72, 153, 0.16);
     --blob-2: rgba(124, 58, 237, 0.14);
@@ -96,7 +99,7 @@
     --primary-dark: #0ea5e9;
     --primary-light: #7dd3fc;
     --primary-soft: rgba(56, 189, 248, 0.12);
-    --on-primary: #06121f;         /* dark text on the light-blue accent  */
+    --on-primary: #06121f; /* dark text on the light-blue accent  */
 
     --accent: #fbbf24;
 
@@ -107,12 +110,13 @@
     --bg: #0b1424;
     --surface: #111d33;
     --surface-2: #0e1a2e;
+    --surface-3: #3f51b51f;
     --border: #1f3049;
 
     --hero-grad-1: #10223c;
     --hero-grad-2: #0b1424;
 
-    --header-bg: rgba(11, 20, 36, 0.90);
+    --header-bg: rgba(11, 20, 36, 0.9);
     --header-border: rgba(255, 255, 255, 0.08);
 
     --footer-bg: #070e1b;
@@ -122,11 +126,11 @@
     --footer-border: rgba(255, 255, 255, 0.08);
 
     --blob-1: rgba(56, 189, 248, 0.14);
-    --blob-2: rgba(251, 191, 36, 0.10);
+    --blob-2: rgba(251, 191, 36, 0.1);
 
     --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.35);
     --shadow-pop: 0 22px 45px rgba(0, 0, 0, 0.45);
-    --ring: rgba(56, 189, 248, 0.40);
+    --ring: rgba(56, 189, 248, 0.4);
 
     color-scheme: dark;
 }
@@ -148,6 +152,7 @@
     --bg: #fafafa;
     --surface: #ffffff;
     --surface-2: #f4f4f5;
+    --surface-3: #3f51b51f;
     --border: #e4e4e7;
 
     --hero-grad-1: #f8fafc;
@@ -160,9 +165,9 @@
     --footer-text: #a1a1aa;
     --footer-heading: #fafafa;
     --footer-link: #d4d4d8;
-    --footer-border: rgba(255, 255, 255, 0.10);
+    --footer-border: rgba(255, 255, 255, 0.1);
 
-    --blob-1: rgba(51, 65, 85, 0.10);
+    --blob-1: rgba(51, 65, 85, 0.1);
     --blob-2: rgba(14, 165, 233, 0.12);
 
     --shadow-card: 0 12px 30px rgba(24, 24, 27, 0.07);
@@ -176,4 +181,3 @@
     --danger: #e5484d;
     --success: #0f9d58;
 }
-

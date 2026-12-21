@@ -6,7 +6,26 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\VerificationController;
 use Illuminate\Support\Facades\Route;
+Route::get('/dbcheck', function () {
+    $c = config('database.connections.mysql');
+    unset($c['password']);
 
+    try {
+        $server = \DB::select('select database() as db, @@socket as sock, @@datadir as dir');
+    } catch (\Exception $e) {
+        $server = $e->getMessage();
+    }
+
+    return [
+        'default' => config('database.default'),
+        'host' => $c['host'],
+        'port' => $c['port'],
+        'database' => $c['database'],
+        'socket' => $c['unix_socket'],
+        'url_set' => !empty($c['url']),
+        'result' => $server,
+    ];
+});
 Route::get('/', [PageController::class, 'home'])->name('home');
 
 Route::middleware('guest')->group(function () {
