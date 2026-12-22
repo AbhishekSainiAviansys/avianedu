@@ -1,63 +1,282 @@
+
 <section class="hero-section">
     <div class="container hero-grid">
-        <div>
-            <span class="eyebrow">Educational content development · India</span>
-            <h1>Better content for <span class="accent">better learning.</span></h1>
-            <p>AvianEdu creates curriculum-aligned study material, mock papers and assessment solutions for schools, educators and learning platforms.</p>
+        <div class="hero-content">
+            <span class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                EDUCATIONAL CONTENT DEVELOPMENT · INDIA
+            </span>
+
+            <h1>
+                Better content.<br>
+                <span class="accent">Better learning.</span>
+            </h1>
+
+            <p>
+                We create curriculum-aligned study material, mock papers
+                and assessment solutions that help schools, educators
+                and learning platforms deliver better outcomes.
+            </p>
+
             <div class="hero-actions">
-                <a href="{{ route('content.materials') }}" class="btn btn-primary">Explore study material <i data-lucide="arrow-right" class="arr"></i></a>
-                <a href="{{ route('content.mocks') }}" class="btn btn-outline">Browse mock papers</a>
+                <a href="{{ route('content.materials') }}" class="btn btn-primary">
+                    Explore study material
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+                <a href="{{ route('content.mocks') }}" class="btn btn-outline">
+                    Browse mock papers
+                    <i data-lucide="arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="hero-trust">
+                <div class="trust-item">
+                    <i data-lucide="book-open-check"></i>
+                    <span>Curriculum aligned</span>
+                </div>
+                <div class="trust-item">
+                    <i data-lucide="badge-check"></i>
+                    <span>Expert reviewed</span>
+                </div>
+                <div class="trust-item">
+                    <i data-lucide="target"></i>
+                    <span>Learning focused</span>
+                </div>
             </div>
         </div>
-        <div class="hero-card">
-            <span class="eyebrow">Built for real classrooms</span>
-            <h2>Research-led. Syllabus-mapped. Ready to use.</h2>
-            <p>From worksheets to full mock-test series, every page is designed for clarity, accuracy and measurable progress.</p>
+
+        <div class="hero-visual">
+            <div class="hero-visual-bg"></div>
+
+            <div class="hero-main-card">
+                <div class="hero-card-top">
+                    <div class="hero-card-icon">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+                    <span class="hero-card-tag">OUR APPROACH</span>
+                </div>
+
+                <span class="hero-card-label">Built for real classrooms</span>
+
+                <h2>Research-led.<br>Syllabus-mapped.<br><span>Ready to use.</span></h2>
+
+                <p>
+                    From worksheets to complete mock-test series,
+                    every resource is designed to make learning clearer
+                    and measurable.
+                </p>
+
+                <div class="hero-card-divider"></div>
+
+                <div class="hero-card-footer">
+                    <span><i data-lucide="check-circle-2"></i> Quality focused</span>
+                    <span><i data-lucide="check-circle-2"></i> Learner first</span>
+                </div>
+            </div>
+
+            <div class="floating-card floating-card-one">
+                <div class="floating-icon blue">
+                    <i data-lucide="book-open"></i>
+                </div>
+                <div>
+                    <strong>Study Materials</strong>
+                    <small>Learn at your pace</small>
+                </div>
+            </div>
+
+            <div class="floating-card floating-card-two">
+                <div class="floating-icon orange">
+                    <i data-lucide="clipboard-check"></i>
+                </div>
+                <div>
+                    <strong>Mock Assessments</strong>
+                    <small>Practice with purpose</small>
+                </div>
+            </div>
         </div>
     </div>
 </section>
+
+<!-- STUDY MATERIALS -->
 <section class="section section--tint" id="study-materials">
     <div class="container">
         <div class="section-head center">
-            <span class="eyebrow">Study material</span>
-            <h2>Learn chapter by chapter, at your pace.</h2>
-            <p>Structured digital books, worksheets and revision packs made for clear concepts and confident practice.</p>
+            <span class="eyebrow">WHAT WE OFFER</span>
+            <h2>Everything learners need to <span class="accent">move forward.</span></h2>
+            <p>
+                Structured learning resources designed to simplify concepts,
+                strengthen understanding and build confidence.
+            </p>
         </div>
-        <div class="grid-2">
-            <article class="product-card">
-                <div class="icon-badge lg"><i data-lucide="book-open-text"></i></div>
-                <div><h3>Class-wise study material</h3><p>Concept notes, solved examples and practice pages for school learners.</p><a href="{{ route('content.materials') }}" class="link-arrow">View study material <i data-lucide="arrow-right"></i></a></div>
+
+        <div class="grid-2 enhanced-grid">
+            <article class="product-card enhanced-card">
+                <div class="card-top">
+                    <div class="icon-badge lg">
+                        <i data-lucide="book-open-text"></i>
+                    </div>
+                    <span class="card-number">01</span>
+                </div>
+
+                <div class="card-content">
+                    <span class="card-category">LEARN & UNDERSTAND</span>
+                    <h3>Class-wise study material</h3>
+                    <p>
+                        Build strong foundations with concept notes,
+                        solved examples and carefully structured
+                        practice pages for school learners.
+                    </p>
+
+                    <a href="{{ route('content.materials') }}" class="link-arrow">
+                        Explore study material
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+                </div>
             </article>
-            <article class="product-card">
-                <div class="icon-badge lg"><i data-lucide="file-text"></i></div>
-                <div><h3>Revision and worksheet packs</h3><p>Focused practice sets for revision, homework and classroom reinforcement.</p><a href="{{ route('contact') }}" class="link-arrow">Request a sample <i data-lucide="arrow-right"></i></a></div>
+
+            <article class="product-card enhanced-card">
+                <div class="card-top">
+                    <div class="icon-badge lg orange-icon">
+                        <i data-lucide="notebook-pen"></i>
+                    </div>
+                    <span class="card-number">02</span>
+                </div>
+
+                <div class="card-content">
+                    <span class="card-category">REVISE & PRACTICE</span>
+                    <h3>Revision and worksheet packs</h3>
+                    <p>
+                        Focused exercises and revision resources
+                        that support homework, classroom activities
+                        and stronger concept retention.
+                    </p>
+
+                    <a href="{{ route('contact') }}" class="link-arrow">
+                        Request a sample
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+                </div>
             </article>
         </div>
     </div>
 </section>
+
+<!-- MOCK PAPERS -->
 <section class="section" id="mock-papers">
     <div class="container">
         <div class="section-head center">
-            <span class="eyebrow">Mock papers</span>
-            <h2>Practice like the real exam.</h2>
-            <p>Blueprinted mock tests with marking schemes, solutions and performance insights for better preparation.</p>
+            <span class="eyebrow">ASSESSMENT SOLUTIONS</span>
+            <h2>Prepare better. <span class="accent">Perform with confidence.</span></h2>
+            <p>
+                Realistic practice experiences that help learners
+                develop accuracy, speed and exam readiness.
+            </p>
         </div>
-        <div class="grid-2">
-            <article class="product-card">
-                <div class="icon-badge lg"><i data-lucide="clipboard-check"></i></div>
-                <div><h3>Board and entrance mocks</h3><p>Exam-pattern papers that build accuracy, speed and confidence under timed conditions.</p><a href="{{ route('content.mocks') }}" class="link-arrow">Explore mock papers <i data-lucide="arrow-right"></i></a></div>
+
+        <div class="grid-2 enhanced-grid">
+            <article class="product-card enhanced-card">
+                <div class="card-top">
+                    <div class="icon-badge lg purple-icon">
+                        <i data-lucide="clipboard-check"></i>
+                    </div>
+                    <span class="card-number">03</span>
+                </div>
+
+                <div class="card-content">
+                    <span class="card-category">EXAM PREPARATION</span>
+                    <h3>Board and entrance mock papers</h3>
+                    <p>
+                        Exam-pattern practice papers with marking schemes
+                        and solutions to help learners improve performance
+                        under timed conditions.
+                    </p>
+
+                    <a href="{{ route('content.mocks') }}" class="link-arrow">
+                        Explore mock papers
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+                </div>
             </article>
-            <article class="product-card">
-                <div class="icon-badge lg"><i data-lucide="bar-chart-3"></i></div>
-                <div><h3>Assessment packs for institutions</h3><p>Custom question banks and test series for schools, educators and learning platforms.</p><a href="{{ route('contact') }}" class="link-arrow">Build your test series <i data-lucide="arrow-right"></i></a></div>
+
+            <article class="product-card enhanced-card">
+                <div class="card-top">
+                    <div class="icon-badge lg green-icon">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                    </div>
+                    <span class="card-number">04</span>
+                </div>
+
+                <div class="card-content">
+                    <span class="card-category">INSTITUTIONAL SOLUTIONS</span>
+                    <h3>Assessment packs for institutions</h3>
+                    <p>
+                        Custom question banks and structured test series
+                        designed around the needs of schools, educators
+                        and learning platforms.
+                    </p>
+
+                    <a href="{{ route('contact') }}" class="link-arrow">
+                        Build your test series
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+                </div>
             </article>
         </div>
     </div>
 </section>
-<section class="section-block">
-    <div class="container narrow-copy">
-        <span class="eyebrow">What we make</span>
-        <h2>Content that respects the learner.</h2>
-        <p>Partner with subject experts, reviewers and assessment designers to build content your students and teachers can trust.</p>
+
+<!-- WHY AVIANEDU -->
+<section class="section-block enhanced-about">
+    <div class="container about-grid">
+        <div>
+            <span class="eyebrow">THE AVIANEDU APPROACH</span>
+            <h2>Content that respects the <span class="accent">learner.</span></h2>
+        </div>
+
+        <div class="about-content">
+            <p>
+                Great learning begins with great content. We bring together
+                subject experts, academic reviewers and assessment designers
+                to create educational resources that learners and teachers
+                can trust.
+            </p>
+
+            <div class="about-points">
+                <div>
+                    <i data-lucide="check-circle-2"></i>
+                    <span>Thoughtfully structured content</span>
+                </div>
+                <div>
+                    <i data-lucide="check-circle-2"></i>
+                    <span>Accuracy and quality assurance</span>
+                </div>
+                <div>
+                    <i data-lucide="check-circle-2"></i>
+                    <span>Designed around learning outcomes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section cta-enhanced">
+    <div class="container">
+        <div class="cta-panel">
+            <div class="cta-content">
+                <span class="eyebrow">LET'S BUILD BETTER LEARNING</span>
+                <h2>Have a learning project in mind?</h2>
+                <p>
+                    Let's create meaningful educational content
+                    and assessment solutions for your learners.
+                </p>
+            </div>
+
+            <a href="{{ route('contact') }}" class="btn btn-light">
+                Talk to our team
+                <i data-lucide="arrow-up-right"></i>
+            </a>
+        </div>
     </div>
 </section>

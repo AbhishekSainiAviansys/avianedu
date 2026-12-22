@@ -17,7 +17,14 @@
                 <label>Footer text<textarea name="footer_text" rows="3">{{ old('footer_text', $siteSettings->footer_text) }}</textarea></label>
             </section>
             <section class="card admin-settings-card"><div class="admin-card-heading"><div><span class="eyebrow">Appearance</span><h2>Theme and colours</h2></div><i data-lucide="palette"></i></div>
-                <label>Theme mode<select name="theme_mode"><option value="light" {{ old('theme_mode', $siteSettings->theme_mode) === 'light' ? 'selected' : '' }}>Light</option><option value="dark" {{ old('theme_mode', $siteSettings->theme_mode) === 'dark' ? 'selected' : '' }}>Dark</option></select></label>
+                <!-- <label>Theme mode<select name="theme_mode"><option value="light" {{ old('theme_mode', $siteSettings->theme_mode) === 'light' ? 'selected' : '' }}>Light</option><option value="dark" {{ old('theme_mode', $siteSettings->theme_mode) === 'dark' ? 'selected' : '' }}>Dark</option></select></label> -->
+                <label>Theme mode
+                    <select name="theme_mode">
+                        @foreach(['standard' => 'Standard', 'light' => 'Light', 'dark' => 'Dark'] as $value => $label)
+                            <option value="{{ $value }}" {{ old('theme_mode', $siteSettings->theme_mode) === $value ? 'selected' : '' }}>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </label>
                 <label>Colour style<select name="color_mode"><option value="solid" {{ old('color_mode', $siteSettings->color_mode ?? 'solid') === 'solid' ? 'selected' : '' }}>Static / solid colour</option><option value="gradient" {{ old('color_mode', $siteSettings->color_mode ?? 'solid') === 'gradient' ? 'selected' : '' }}>Gradient colour</option></select></label>
                 <div class="admin-color-row"><label>Primary<input type="color" name="primary_color" value="{{ old('primary_color', $siteSettings->primary_color) }}"></label><label>Gradient start<input type="color" name="gradient_start" value="{{ old('gradient_start', $siteSettings->gradient_start ?? '#0ea5e9') }}"></label><label>Gradient end<input type="color" name="gradient_end" value="{{ old('gradient_end', $siteSettings->gradient_end ?? '#2563eb') }}"></label></div>
                 <div class="admin-color-row"><label>Heading 1<input type="color" name="heading1_color" value="{{ old('heading1_color', $siteSettings->heading1_color) }}"></label><label>Heading 2<input type="color" name="heading2_color" value="{{ old('heading2_color', $siteSettings->heading2_color) }}"></label><label>Paragraphs<input type="color" name="paragraph_color" value="{{ old('paragraph_color', $siteSettings->paragraph_color) }}"></label></div>

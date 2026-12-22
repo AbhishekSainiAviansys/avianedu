@@ -1,7 +1,8 @@
 <?php
 
 namespace App\Providers;
-
+use App\Models\SiteSetting;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -23,7 +24,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+         View::composer(['layout.admin', 'layout.app'], function ($view) {
+        $view->with('siteSettings', SiteSetting::firstOrCreate([]));
+
+});
     }
 }
 
