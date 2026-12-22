@@ -1,11 +1,26 @@
-<!doctype html>
-<html lang="en" data-theme="blue">
+@php
+    $theme = ['standard' => 'blue', 'light' => 'light', 'dark' => 'dark'][$siteSettings->theme_mode ?? 'standard'] ?? 'blue';
+    $hex = fn ($c) => $c ? '#' . ltrim($c, '#') : null;
+@endphp
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ $theme }}">
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Admin · AvianEdu')</title>
     <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
     <link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/style.css">
     <style>
+        .admin-sidebar .admin-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.admin-sidebar .admin-brand > a {
+    order: -1;
+    width: 100%;
+    margin-bottom: 8px;
+}
     .admin-shell .admin-sidebar{--sb-bg:#f0eef8;--sb-ink:#3b3878;--sb-strong:#211f5c;--sb-soft:#7a76ad;--sb-line:#d6d2ea;--sb-active:#d9defa;--sb-accent:#2f55c8;
         display:flex;flex-direction:column;gap:0;overflow-y:auto;box-sizing:border-box;padding:12px;background:var(--sb-bg);color:var(--sb-ink);border-right:1px solid var(--sb-line);box-shadow:4px 0 20px rgba(80,60,140,.08)}
     .admin-sidebar .admin-brand{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;padding:4px 8px 14px;border-bottom:1px solid var(--sb-line)}
@@ -95,16 +110,67 @@
         html body.admin-shell .admin-footer{left:0;padding:10px 14px;font-size:.74rem}
         html body.admin-shell .admin-main{padding-bottom:80px}
     }
+        /* Standard (blue) and Light (grey) */
+    /* html[data-theme="blue"] body.admin-shell{--admin-accent:#0779ac;--primary:#0779ac;--primary-dark:#055f87;--primary-soft:#e7f6fd;--ring:rgba(7,121,172,.3);--chrome-bg:#e7f6fd;--chrome-line:#c5e4f4} */
+    html[data-theme="light"] body.admin-shell{--admin-accent:#334155;--primary:#334155;--primary-dark:#1e293b;--primary-soft:#eef1f5;--ring:rgba(51,65,85,.3);--chrome-bg:#f4f4f5;--chrome-line:#e4e4e7}
+
+    /* html[data-theme="blue"] body.admin-shell .admin-sidebar{--sb-bg:#e7f6fd;--sb-ink:#17516f;--sb-strong:#0e2a3d;--sb-soft:#52788f;--sb-line:#c5e4f4;--sb-active:#c9e9fa;--sb-accent:#0779ac} */
+    html[data-theme="light"] body.admin-shell .admin-sidebar{--sb-bg:#f4f4f5;--sb-ink:#3f3f46;--sb-strong:#18181b;--sb-soft:#71717a;--sb-line:#e4e4e7;--sb-active:#e4e4e7;--sb-accent:#334155}
+
+    html:not([data-theme="dark"]) body.admin-shell .admin-sidebar :is(.admin-nav a,.sb-group>summary,.sb-tree a,.sb-toggle):hover{background:var(--sb-active)}
+    html:not([data-theme="dark"]) body.admin-shell :is(.admin-footer,.admin-user-menu,.admin-menu-toggle){background:var(--chrome-bg);border-color:var(--chrome-line)}
+    html:not([data-theme="dark"]) body.admin-shell .admin-topbar{border-color:var(--chrome-line)}
+    html:not([data-theme="dark"]) body.admin-shell .admin-user-avatar{background:var(--admin-accent)}
+        /* Standard theme sidebar */
+        /* Standard theme sidebar: royal blue */
+    html[data-theme="blue"] body.admin-shell .admin-sidebar{--sb-bg:#200666;--sb-ink:#fff;--sb-strong:#fff;--sb-soft:#cbd8ff;--sb-line:rgba(255,255,255,.16);--sb-active:rgba(255,255,255,.16);--sb-accent:#fff;border-right:0}
+    html[data-theme="blue"] body.admin-shell .admin-sidebar :is(.admin-nav a,.sb-group>summary,.sb-tree a,.sb-toggle):hover{background:rgba(255,255,255,.16);color:#fff}
+    html[data-theme="blue"] body.admin-shell .admin-sidebar .sb-tree li::before,
+    html[data-theme="blue"] body.admin-shell .admin-sidebar .sb-tree li::after{border-color:rgba(255,255,255,.35)}
+    html.sb-collapsed[data-theme="blue"] body.admin-shell .admin-sidebar .admin-brand a::after{color:#2150ea}
+    /* Normal sidebar: Logo above toggle */
+.admin-sidebar .admin-brand > a {
+    order: -1;
+}
+
+/* Collapsed sidebar: Toggle above logo */
+html.sb-collapsed .admin-sidebar .admin-brand {
+    flex-direction: column;
+}
+
+html.sb-collapsed .admin-sidebar .admin-brand > .sb-toggle {
+    order: 1;
+}
+
+html.sb-collapsed .admin-sidebar .admin-brand > a {
+    order: 2;
+}
+/* Center logo icon when sidebar is collapsed */
+html.sb-collapsed .admin-sidebar .admin-brand > a {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+html.sb-collapsed .admin-sidebar .admin-brand > a img {
+    display: block;
+    margin: 0 auto;
+    object-position: center;
+}
+
     </style>
     <script>try { if (localStorage.getItem('adminSidebarCollapsed') === '1') document.documentElement.classList.add('sb-collapsed'); } catch (e) {}</script>
     @stack('head')
 </head>
 <body class="admin-shell">
     <aside class="admin-sidebar" id="adminSidebar">
-        <div class="admin-brand"><button class="sb-toggle" type="button" aria-label="Toggle sidebar" aria-controls="adminSidebar" aria-expanded="true"><i data-lucide="panel-left"></i></button><a href="{{ route('admin.dashboard') }}" aria-label="AvianEdu admin home">@include('partials.logo')</a><span class="admin-brand-label">ADMIN CONSOLE</span></div>
+        <div class="admin-brand"><button class="sb-toggle" type="button" aria-label="Toggle sidebar" aria-controls="adminSidebar" aria-expanded="true"><i data-lucide="panel-left"></i></button><a href="{{ route('admin.dashboard') }}" aria-label="AvianEdu admin home">@include('partials.logo')</a><span class="admin-brand-label">ADMIN</span></div>
         <nav class="admin-nav" aria-label="Admin navigation">
             <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
-            <a href="{{ route('admin.home-pages') }}" class="{{ request()->routeIs('admin.home-pages') ? 'active' : '' }}"><i data-lucide="home"></i><span>Home</span></a>
+            <!-- <a href="{{ route('admin.home-pages') }}" class="{{ request()->routeIs('admin.home-pages') ? 'active' : '' }}"><i data-lucide="home"></i><span>Home</span></a> -->
             <a href="{{ route('admin.users') }}" class="{{ request()->routeIs('admin.users*') ? 'active' : '' }}"><i data-lucide="users"></i><span>Users</span></a>
             <a href="{{ route('admin.purchases') }}" class="{{ request()->routeIs('admin.purchases') ? 'active' : '' }}"><i data-lucide="shopping-bag"></i><span>Purchases</span></a>
             <a href="{{ route('admin.tracking') }}" class="{{ request()->routeIs('admin.tracking') ? 'active' : '' }}"><i data-lucide="activity"></i><span>Tracking</span></a>
@@ -150,7 +216,7 @@
             <div class="admin-user-menu"><span class="admin-user-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span><span><strong>{{ auth()->user()->name }}</strong><small>{{ auth()->user()->email }}</small></span><form method="post" action="{{ route('admin.logout') }}">@csrf<button type="submit" title="Sign out" aria-label="Sign out"><i data-lucide="log-out"></i></button></form></div>
         </header>
         <main class="admin-content">@yield('content')</main>
-        <footer class="admin-footer">Powered by <strong>Aviansys Technologies</strong><span>·</span> AvianEdu Admin Console</footer>
+        <!-- <footer class="admin-footer">Powered by <strong>Aviansys Technologies</strong><span>·</span> AvianEdu Admin Console</footer> -->
     </div>
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <script>window.lucide?.createIcons();</script>

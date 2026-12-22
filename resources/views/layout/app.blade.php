@@ -1,5 +1,9 @@
+@php
+    $theme = ['standard' => 'blue', 'light' => 'light', 'dark' => 'dark'][$siteSettings->theme_mode ?? 'standard'] ?? 'blue';
+    $hex = fn ($c) => $c ? '#' . ltrim($c, '#') : null;
+@endphp
 <!DOCTYPE html>
-<html lang="en" data-theme="blue">
+<html lang="en" data-theme="{{ $theme }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -60,14 +64,32 @@
     <link rel="stylesheet" href="/css/theme.css">
     <link rel="stylesheet" href="/css/style.css">
 
-    <script>
-        (function () {
-            try {
-                var t = localStorage.getItem('avianedu-theme');
-                if (t) { document.documentElement.setAttribute('data-theme', t); }
-            } catch (e) {}
-        })();
-    </script>
+   @php
+    $css = '';
+    if ($theme === 'blue') {
+        $rules = [
+            ':root{--primary:%s}' => $siteSettings->primary_color,
+            ':root{--text:%s}'    => $siteSettings->paragraph_color,
+            'h1{color:%s}'        => $siteSettings->heading1_color,
+            'h2{color:%s}'        => $siteSettings->heading2_color,
+        ];
+        foreach ($rules as $rule => $color) {
+            $color = $hex($color);
+            if ($color && preg_match('/^#[0-9a-f]{6}$/i', $color)) {
+                $css .= sprintf($rule, $color);
+            }
+        }
+        if ($siteSettings->color_mode === 'gradient') {
+    foreach (['--grad-start' => $siteSettings->gradient_start, '--grad-end' => $siteSettings->gradient_end] as $name => $color) {
+        $color = $hex($color);
+        if ($color && preg_match('/^#[0-9a-f]{6}$/i', $color)) {
+            $css .= ":root{{$name}:{$color}}";
+        }
+    }
+}
+    }
+@endphp
+<style>{!! $css !!}</style>
     @stack('head')
 </head>
 <body>

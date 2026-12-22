@@ -49,7 +49,7 @@
 
 <header class="adm-head">
     <div><span class="eyebrow">Admin controls</span><h1>Homepage content</h1><p>Publish versioned homepage HTML for the study-material and mock-paper storefront.</p></div>
-    <form method="post" action="{{ route('admin.logout') }}">@csrf<button class="btn btn-outline">Sign out</button></form>
+    <!-- <form method="post" action="{{ route('admin.logout') }}">@csrf<button class="btn btn-outline">Sign out</button></form> -->
 </header>
 
 <nav class="adm-nav" aria-label="Dashboard sections">
