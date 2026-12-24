@@ -14,7 +14,6 @@
                 <label>Site name<input name="site_name" value="{{ old('site_name', $siteSettings->site_name) }}" required></label>
                 <label>Logo path or URL<input name="site_logo" value="{{ old('site_logo', $siteSettings->site_logo) }}" placeholder="img/logo.svg"></label>
                 <label>Header text<textarea name="header_text" rows="3">{{ old('header_text', $siteSettings->header_text) }}</textarea></label>
-                <label>Footer text<textarea name="footer_text" rows="3">{{ old('footer_text', $siteSettings->footer_text) }}</textarea></label>
             </section>
             <section class="card admin-settings-card"><div class="admin-card-heading"><div><span class="eyebrow">Appearance</span><h2>Theme and colours</h2></div><i data-lucide="palette"></i></div>
                 <!-- <label>Theme mode<select name="theme_mode"><option value="light" {{ old('theme_mode', $siteSettings->theme_mode) === 'light' ? 'selected' : '' }}>Light</option><option value="dark" {{ old('theme_mode', $siteSettings->theme_mode) === 'dark' ? 'selected' : '' }}>Dark</option></select></label> -->
@@ -54,6 +53,42 @@
                 </details>
             @empty<p class="muted">No sections exist for the active homepage yet.</p>@endforelse</div>
         @else<p class="muted">Create and activate a homepage version first, then its sections can be managed here.</p><a class="btn btn-outline" href="{{ route('admin.home-pages') }}">Open homepage versions</a>@endif
-    </section>
-</div></section>
+    @if($activeHomePage)
+        <!-- Advertisement Sections Management -->
+        <h3>Advertisement Sections</h3>
+        <p class="muted small">Manage advertisement sections that appear under the header</p>
+        @forelse($activeHomePage->sections->where('section_key', 'advertisement') as $section)
+            <details class="admin-section-item">
+                <summary><strong>{{ $section->title }}</strong> · {{ $section->is_visible ? 'is-visible' : 'is-hidden' }}</summary>
+                <div class="admin-section-actions">
+                    <form method="post" action="{{ route('admin.home-sections.toggle', $section) }}">
+                        @csrf<button class="btn btn-outline small" type="submit">{{ $section->is_visible ? 'Hide' : 'Show' }}</button></form>
+                        <form method="post" action="{{ route('admin.home-sections.update', $section) }}" class="adm-stack" style="margin-top:10px">
+                            @csrf @method('PUT')
+                            <label>Title<input name="title" value="{{ $section->title }}" required></label>
+                            <label>Order<input type="number" name="sort_order" value="{{ $section->sort_order }}" min="0"></label>
+                            <label>HTML content<textarea name="html_content" rows="4" required>{{ $section->html_content }}</textarea></label>
+                            <button class="btn btn-primary small" type="submit">Update</button>
+                        </form>
+                    </div>
+                </details>
+            @empty
+                <p class="muted">No advertisement sections exist yet.</p>
+            @endforelse
+
+            <hr class="my-6">
+
+            <!-- Create New Advertisement Section -->
+            <h3>Add New Advertisement Section</h3>
+            <p class="muted small">Add a new advertisement section that will appear under the header</p>
+            <form method="post" action="{{ route('admin.home-pages.sections.store', $activeHomePage) }}" class="adm-stack">
+                @csrf
+                <input type="hidden" name="section_key" value="advertisement">
+                <label>Title<input name="title" placeholder="Advertisement section title" required></label>
+                <label>Order<input type="number" name="sort_order" value="2" min="0" step="1"></label>
+                <label class="admin-section-html">HTML content<textarea name="html_content" rows="4" placeholder="Paste the advertisement HTML" required></textarea></label>
+                <button class="btn btn-primary">Add Advertisement Section</button>
+            </form>
+        @endif
+</section></div></section>
 @endsection

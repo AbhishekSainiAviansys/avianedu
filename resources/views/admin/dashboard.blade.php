@@ -76,11 +76,6 @@
     <div class="card subtle"><span>Paid this year</span><strong>{{ number_format($purchaseYear) }}</strong></div>
 </div>
 
-<!-- Bargraph Section -->
-<div class="adm-panel">
-    <canvas id="dashboardBarChart" height="40"></canvas>
-</div>
-
 <div id="homepage" class="adm-panel">
     <h2>New homepage version</h2>
     <details style="margin-bottom:18px">

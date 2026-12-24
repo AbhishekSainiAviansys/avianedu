@@ -101,7 +101,7 @@
                 <button type="submit" class="btn btn-primary btn-lg" style="margin-top:22px">
                     Send message <i data-lucide="send" class="arr"></i>
                 </button>
-                <p class="form-note">By submitting, you agree to our <a href="{{ route('privacy') }}" class="text-primary">Privacy Policy</a>. We never share your details.</p>
+                <p class="form-note">Your message will be saved for our support team. By submitting, you agree to our <a href="{{ route('privacy') }}" class="text-primary">Privacy Policy</a>.</p>
             </form>
         </div>
 

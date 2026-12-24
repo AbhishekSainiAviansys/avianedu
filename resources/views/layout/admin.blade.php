@@ -170,39 +170,34 @@ html.sb-collapsed .admin-sidebar .admin-brand > a img {
         <div class="admin-brand"><button class="sb-toggle" type="button" aria-label="Toggle sidebar" aria-controls="adminSidebar" aria-expanded="true"><i data-lucide="panel-left"></i></button><a href="{{ route('admin.dashboard') }}" aria-label="AvianEdu admin home">@include('partials.logo')</a><span class="admin-brand-label">ADMIN</span></div>
         <nav class="admin-nav" aria-label="Admin navigation">
             <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
-            <!-- <a href="{{ route('admin.home-pages') }}" class="{{ request()->routeIs('admin.home-pages') ? 'active' : '' }}"><i data-lucide="home"></i><span>Home</span></a> -->
+            <a href="{{ route('admin.enquiries') }}" class="{{ request()->routeIs('admin.enquiries') ? 'active' : '' }}"><i data-lucide="mail"></i><span>Enquiries</span></a>
             <a href="{{ route('admin.users') }}" class="{{ request()->routeIs('admin.users*') ? 'active' : '' }}"><i data-lucide="users"></i><span>Users</span></a>
             <a href="{{ route('admin.purchases') }}" class="{{ request()->routeIs('admin.purchases') ? 'active' : '' }}"><i data-lucide="shopping-bag"></i><span>Purchases</span></a>
             <a href="{{ route('admin.tracking') }}" class="{{ request()->routeIs('admin.tracking') ? 'active' : '' }}"><i data-lucide="activity"></i><span>Tracking</span></a>
-            <a href="{{ route('admin.settings.index') }}" class="{{ request()->routeIs('admin.settings.*') ? 'active' : '' }}"><i data-lucide="settings-2"></i><span>Settings</span></a>
         </nav>
 
         <div class="sb-section">
-            <details class="sb-group" {{ request()->routeIs('admin.home-pages', 'admin.settings.*') ? 'open' : '' }}>
-                <summary><i data-lucide="folder"></i><span>Content Setting</span></summary>
+            <details class="sb-group" {{ request()->routeIs('admin.home-pages*', 'admin.footer*', 'admin.settings.*', 'admin.about-us*', 'admin.services*', 'admin.contact-us*', 'admin.what-we-make*', 'admin.study-material-workbooks*', 'admin.mock-papers-test-series*', 'admin.content-licensing*', 'admin.assessment-consulting*', 'admin.terms-conditions*', 'admin.privacy-policy*', 'admin.return-policy*', 'admin.contact-page*') ? 'open' : '' }}>
+                <summary><i data-lucide="folder"></i><span>Website Setting</span></summary>
                 <ul class="sb-tree">
-                    <li><a href="{{ route('admin.home-pages') }}"><i data-lucide="file-text"></i>Home Page Content</a></li>
-                    <li><a href="{{ route('admin.settings.index') }}"><i data-lucide="file-text"></i>Header &amp; Footer</a></li>
-                    <li><a href="{{ route('admin.settings.index') }}"><i data-lucide="file-text"></i>Show &amp; Hide Options</a></li>
-                    <li><a href="{{ route('admin.settings.index') }}"><i data-lucide="file-text"></i>Razorpay Settings</a></li>
-                    <li><a href="{{ route('admin.settings.index') }}"><i data-lucide="file-text"></i>Email Notification</a></li>
-                    <li><a href="{{ route('admin.settings.index') }}"><i data-lucide="file-text"></i>Credentials</a></li>
-                    <li><a href="{{ route('admin.settings.index') }}"><i data-lucide="file-text"></i>Site Logo</a></li>
-                    <li><a href="{{ route('admin.settings.index') }}"><i data-lucide="file-text"></i>Colour Theme</a></li>
-                    <li><a href="{{ route('admin.settings.index') }}"><i data-lucide="file-text"></i>Heading1 Colour</a></li>
-                    <li><a href="{{ route('admin.settings.index') }}"><i data-lucide="file-text"></i>Heading2 Colour</a></li>
-                    <li><a href="{{ route('admin.settings.index') }}"><i data-lucide="file-text"></i>P Tag Colours</a></li>
+                    <li><a class="{{ request()->routeIs('admin.home-pages*') ? 'active' : '' }}" href="{{ route('admin.home-pages') }}"><i data-lucide="file-text"></i>Home Page Content</a></li>
+                    <li><a class="{{ request()->routeIs('admin.footer') ? 'active' : '' }}" href="{{ route('admin.footer') }}"><i data-lucide="file-text"></i>Header &amp; Footer</a></li>
+                    <li><a class="{{ request()->routeIs('admin.about-us') ? 'active' : '' }}" href="{{ route('admin.about-us') }}"><i data-lucide="info"></i>About Us</a></li>
+                    <li><a class="{{ request()->routeIs('admin.services') ? 'active' : '' }}" href="{{ route('admin.services') }}"><i data-lucide="loader"></i>Services</a></li>
+                    <li><a class="{{ request()->routeIs('admin.contact-us') ? 'active' : '' }}" href="{{ route('admin.contact-us') }}"><i data-lucide="phone"></i>Contact Us</a></li>
+                    <li><a class="{{ request()->routeIs('admin.what-we-make') ? 'active' : '' }}" href="{{ route('admin.what-we-make') }}"><i data-lucide="grid"></i>What we make</a></li>
+                    <li><a class="{{ request()->routeIs('admin.study-material-workbooks') ? 'active' : '' }}" href="{{ route('admin.study-material-workbooks') }}"><i data-lucide="book-open"></i>Study material & workbooks</a></li>
+                    <li><a class="{{ request()->routeIs('admin.mock-papers-test-series') ? 'active' : '' }}" href="{{ route('admin.mock-papers-test-series') }}"><i data-lucide="clipboard"></i>Mock papers & test series</a></li>
+                    <li><a class="{{ request()->routeIs('admin.content-licensing') ? 'active' : '' }}" href="{{ route('admin.content-licensing') }}"><i data-lucide="file-text"></i>Content licensing</a></li>
+                    <li><a class="{{ request()->routeIs('admin.assessment-consulting') ? 'active' : '' }}" href="{{ route('admin.assessment-consulting') }}"><i data-lucide="function-square"></i>Assessment consulting</a></li>
+                    <li><a class="{{ request()->routeIs('admin.terms-conditions') ? 'active' : '' }}" href="{{ route('admin.terms-conditions') }}"><i data-lucide="menu"></i>Terms & Conditions</a></li>
+                    <li><a class="{{ request()->routeIs('admin.privacy-policy') ? 'active' : '' }}" href="{{ route('admin.privacy-policy') }}"><i data-lucide="lock"></i>Privacy Policy</a></li>
+                    <li><a class="{{ request()->routeIs('admin.return-policy') ? 'active' : '' }}" href="{{ route('admin.return-policy') }}"><i data-lucide="arrow-circle-left"></i>Return Policy</a></li>
+                <li><a class="{{ request()->routeIs('admin.contact-page') ? 'active' : '' }}" href="{{ route('admin.contact-page') }}"><i data-lucide="phone"></i>Contact Page</a></li>
+                    <li><a class="{{ request()->routeIs('admin.settings.*') ? 'active' : '' }}" href="{{ route('admin.settings.index') }}"><i data-lucide="settings-2"></i>General Settings</a></li>
                 </ul>
             </details>
-            <details class="sb-group">
-                <summary><i data-lucide="settings"></i><span>One Only Setting</span></summary>
-                <ul class="sb-tree">
-                    <li><span><strong>General Settings</strong></span></li>
-                    <li><span><i data-lucide="file-text"></i>Site Title</span></li>
-                    <li><span><i data-lucide="file-text"></i>Theme Mode</span></li>
-                    <li><span><i data-lucide="file-text"></i>Email Notifications</span></li>
-                </ul>
-            </details>
+            
         </div>
 
         <div class="sb-foot">

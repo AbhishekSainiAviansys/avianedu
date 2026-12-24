@@ -9,9 +9,13 @@ use App\Models\ContentImage;
 use App\Models\ContentPurchase;
 use App\Models\ContentTracking;
 use App\Models\Credential;
+use App\Models\Footer;
 use App\Models\HomePageSection;
 use App\Models\SiteSetting;
 use App\Models\User;
+use App\Models\WebsitePage;
+use App\Models\Enquiry;
+use App\Models\ContactPage;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -69,13 +73,12 @@ class AdminController extends Controller
         ]);
     }
 
-    /**
-     * Homepage management has its own sidebar URL, while the existing
-     * dashboard contains the version and section management controls.
-     */
     public function index()
     {
-        return $this->dashboard();
+        return view('admin.home-pages', [
+            'homePages' => HomePage::latest()->get(),
+            'activeHomePage' => HomePage::active(),
+        ]);
     }
 
     public function storeHomePage(Request $request)
@@ -261,7 +264,6 @@ class AdminController extends Controller
         $data = $request->validate([
             'site_name' => 'required|string|max:160',
             'header_text' => 'nullable|string',
-            'footer_text' => 'nullable|string',
             'site_logo' => 'nullable|string|max:255',
             'primary_color' => ['required', 'string', 'regex:/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/'],
             'heading1_color' => ['required', 'string', 'regex:/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/'],
@@ -282,5 +284,282 @@ class AdminController extends Controller
         SiteSetting::get()->update($data);
 
         return back()->with('success', 'Settings updated successfully.');
+    }
+
+    public function footerSettings()
+    {
+        return view('admin.footer', ['footer' => Footer::firstOrCreate([])]);
+    }
+
+    public function updateFooter(Request $request)
+    {
+        $data = $request->validate([
+            'about_text' => 'nullable|string|max:3000',
+            'badge_text' => 'nullable|string|max:160',
+            'company_links' => 'nullable|string|max:4000',
+            'product_links' => 'nullable|string|max:4000',
+            'email' => 'nullable|email|max:160',
+            'phone' => 'nullable|string|max:80',
+            'address' => 'nullable|string|max:255',
+            'hours' => 'nullable|string|max:255',
+            'linkedin_url' => 'nullable|url|max:500', 'youtube_url' => 'nullable|url|max:500',
+            'facebook_url' => 'nullable|url|max:500', 'instagram_url' => 'nullable|url|max:500',
+            'terms_url' => 'nullable|string|max:500', 'privacy_url' => 'nullable|string|max:500',
+            'returns_url' => 'nullable|string|max:500', 'copyright_text' => 'nullable|string|max:255',
+        ]);
+
+        Footer::firstOrCreate([])->update($data);
+
+        return back()->with('success', 'Footer content updated.');
+    }
+
+    public function aboutUs()
+    {
+        return view('admin.about-us', ['aboutUs' => $this->websitePageData('about-us', ['about_text' => 'body', 'badge_text' => 'extra_value'])]);
+    }
+
+    public function updateAboutUs(Request $request)
+    {
+        return $this->saveWebsitePage($request, 'about-us', [
+            'about_text' => 'body', 'badge_text' => 'extra_value',
+        ], [
+            'about_text' => 'nullable|string|max:3000',
+            'badge_text' => 'nullable|string|max:160',
+        ], 'About Us content updated.');
+    }
+
+    public function services()
+    {
+        return view('admin.services', ['services' => $this->websitePageData('services', ['service_name' => 'title', 'service_description' => 'body'])]);
+    }
+
+    public function updateServices(Request $request)
+    {
+        return $this->saveWebsitePage($request, 'services', [
+            'service_name' => 'title', 'service_description' => 'body',
+        ], [
+            'service_name' => 'nullable|string|max:255',
+            'service_description' => 'nullable|string|max:3000',
+        ], 'Services content updated.');
+    }
+
+    public function contactUs()
+    {
+        return view('admin.contact-us', ['contactUs' => $this->websitePageData('contact-us', ['email' => 'email', 'phone' => 'phone', 'address' => 'address', 'hours' => 'hours'])]);
+    }
+
+    public function updateContactUs(Request $request)
+    {
+        return $this->saveWebsitePage($request, 'contact-us', [
+            'email' => 'email', 'phone' => 'phone', 'address' => 'address', 'hours' => 'hours',
+        ], [
+            'email' => 'nullable|email|max:160',
+            'phone' => 'nullable|string|max:80',
+            'address' => 'nullable|string|max:255',
+            'hours' => 'nullable|string|max:255',
+        ], 'Contact Us content updated.');
+    }
+
+    public function whatWeMake()
+    {
+        return view('admin.what-we-make', ['whatWeMake' => $this->websitePageData('what-we-make', ['product_name' => 'title', 'product_description' => 'body'])]);
+    }
+
+    public function updateWhatWeMake(Request $request)
+    {
+        return $this->saveWebsitePage($request, 'what-we-make', [
+            'product_name' => 'title', 'product_description' => 'body',
+        ], [
+            'product_name' => 'nullable|string|max:255',
+            'product_description' => 'nullable|string|max:3000',
+        ], 'What we make content updated.');
+    }
+
+    public function studyMaterialWorkbooks()
+    {
+        return view('admin.study-material-workbooks', ['studyMaterialWorkbooks' => $this->websitePageData('study-material-workbooks', ['title' => 'title', 'description' => 'body'])]);
+    }
+
+    public function updateStudyMaterialWorkbooks(Request $request)
+    {
+        return $this->saveWebsitePage($request, 'study-material-workbooks', [
+            'title' => 'title', 'description' => 'body',
+        ], [
+            'title' => 'nullable|string|max:255',
+            'description' => 'nullable|string|max:3000',
+        ], 'Study material & workbooks content updated.');
+    }
+
+    public function mockPapersTestSeries()
+    {
+        return view('admin.mock-papers-test-series', ['mockPapersTestSeries' => $this->websitePageData('mock-papers-test-series', ['title' => 'title', 'description' => 'body'])]);
+    }
+
+    public function updateMockPapersTestSeries(Request $request)
+    {
+        return $this->saveWebsitePage($request, 'mock-papers-test-series', [
+            'title' => 'title', 'description' => 'body',
+        ], [
+            'title' => 'nullable|string|max:255',
+            'description' => 'nullable|string|max:3000',
+        ], 'Mock papers & test series content updated.');
+    }
+
+    public function contentLicensing()
+    {
+        return view('admin.content-licensing', ['contentLicensing' => $this->websitePageData('content-licensing', ['licensing_type' => 'title', 'terms' => 'body'])]);
+    }
+
+    public function updateContentLicensing(Request $request)
+    {
+        return $this->saveWebsitePage($request, 'content-licensing', [
+            'licensing_type' => 'title', 'terms' => 'body',
+        ], [
+            'licensing_type' => 'nullable|string|max:255',
+            'terms' => 'nullable|string|max:3000',
+        ], 'Content licensing content updated.');
+    }
+
+    public function assessmentConsulting()
+    {
+        return view('admin.assessment-consulting', ['assessmentConsulting' => $this->websitePageData('assessment-consulting', ['consulting_type' => 'title', 'description' => 'body'])]);
+    }
+
+    public function updateAssessmentConsulting(Request $request)
+    {
+        return $this->saveWebsitePage($request, 'assessment-consulting', [
+            'consulting_type' => 'title', 'description' => 'body',
+        ], [
+            'consulting_type' => 'nullable|string|max:255',
+            'description' => 'nullable|string|max:3000',
+        ], 'Assessment consulting content updated.');
+    }
+
+    public function termsConditions()
+    {
+        return view('admin.terms-conditions', ['termsConditions' => $this->websitePageData('terms-conditions', ['terms_text' => 'body'])]);
+    }
+
+    public function updateTermsConditions(Request $request)
+    {
+        return $this->saveWebsitePage($request, 'terms-conditions', [
+            'terms_text' => 'body',
+        ], [
+            'terms_text' => 'nullable|string|max:5000',
+        ], 'Terms & Conditions content updated.');
+    }
+
+    public function privacyPolicy()
+    {
+        return view('admin.privacy-policy', ['privacyPolicy' => $this->websitePageData('privacy-policy', ['privacy_text' => 'body'])]);
+    }
+
+    public function updatePrivacyPolicy(Request $request)
+    {
+        return $this->saveWebsitePage($request, 'privacy-policy', [
+            'privacy_text' => 'body',
+        ], [
+            'privacy_text' => 'nullable|string|max:5000',
+        ], 'Privacy Policy content updated.');
+    }
+
+    public function returnPolicy()
+    {
+        return view('admin.return-policy', ['returnPolicy' => $this->websitePageData('return-policy', ['returns_text' => 'body'])]);
+    }
+
+    public function updateReturnPolicy(Request $request)
+    {
+        return $this->saveWebsitePage($request, 'return-policy', [
+            'returns_text' => 'body',
+        ], [
+            'returns_text' => 'nullable|string|max:5000',
+        ], 'Return Policy content updated.');
+    }
+
+    public function contactPage()
+    {
+        $contactPage = ContactPage::firstOrCreate(['page_key' => 'contact'], [
+            'title' => 'Contact AvianEdu',
+            'body' => 'Talk to our team about study materials, mock papers, test series, or institutional learning resources. We are happy to help students, educators, and schools find the right resources.',
+            'email' => 'contact@aviansys-tech.com',
+            'phone' => '+91 86301 72681',
+            'address' => 'Aviansys Technologies, India',
+            'hours' => 'Mon–Sat, 9:30 am–6:30 pm IST',
+        ]);
+
+        return view('admin.contact-page', compact('contactPage'));
+    }
+
+    public function updateContactPage(Request $request)
+    {
+        $data = $request->validate([
+            'page_key' => 'required|in:contact',
+            'title' => 'required|string|max:160',
+            'body' => 'required|string|max:5000',
+            'extra_value' => 'nullable|string|max:255',
+            'email' => 'nullable|email|max:160',
+            'phone' => 'nullable|string|max:80',
+            'address' => 'nullable|string|max:255',
+            'hours' => 'nullable|string|max:255',
+        ]);
+
+        ContactPage::firstOrCreate(['page_key' => 'contact'], [
+            'title' => 'Contact AvianEdu',
+            'body' => 'Talk to our team about study materials, mock papers, test series, or institutional learning resources.',
+        ])->update($data);
+
+        return back()->with('success', 'Contact page updated.');
+    }
+
+    public function enquiries()
+    {
+        return view('admin.enquiries', [
+            'enquiries' => Enquiry::where('page_key', 'contact')->latest()->paginate(20),
+        ]);
+    }
+
+    public function closeEnquiry(Request $request, Enquiry $enquiry)
+    {
+        abort_unless($enquiry->page_key === 'contact', 404);
+        abort_unless($enquiry->status !== 'closed', 409, 'This enquiry is already closed.');
+
+        $data = $request->validate([
+            'response_subject' => 'required|string|max:255',
+            'response_message' => 'required|string|max:5000',
+        ]);
+
+        $enquiry->update(array_merge($data, [
+            'status' => 'closed',
+            'responded_at' => now(),
+            'closed_at' => now(),
+        ]));
+
+        return back()->with('success', 'Reply saved and enquiry closed. Email delivery is not configured yet.');
+    }
+
+    private function websitePageData(string $key, array $fieldMap): object
+    {
+        $page = WebsitePage::firstOrCreate(['page_key' => $key]);
+        $data = [];
+        foreach ($fieldMap as $field => $column) {
+            $data[$field] = $page->{$column};
+        }
+
+        return (object) $data;
+    }
+
+    private function saveWebsitePage(Request $request, string $key, array $fieldMap, array $rules, string $message)
+    {
+        $validated = $request->validate($rules);
+        $page = WebsitePage::firstOrCreate(['page_key' => $key]);
+        foreach ($fieldMap as $field => $column) {
+            if (array_key_exists($field, $validated)) {
+                $page->{$column} = $validated[$field];
+            }
+        }
+        $page->save();
+
+        return back()->with('success', $message);
     }
 }

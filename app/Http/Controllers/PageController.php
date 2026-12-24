@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\HomePage;
+use App\Models\Enquiry;
 use Illuminate\Http\Request;
 
 class PageController extends Controller
@@ -111,7 +112,7 @@ class PageController extends Controller
     /**
      * Handle the contact form.
      * No SMTP is configured in this environment, so the enquiry is
-     * validated, logged, and answered with a friendly flash message.
+     * validated and saved for the admin team to review.
      */
     public function sendContact(Request $request)
     {
@@ -122,9 +123,35 @@ class PageController extends Controller
             'phone'    => ['nullable', 'string', 'max:30'],
             'interest' => ['required', 'in:institution,educator,competition,publisher,other'],
             'message'  => ['required', 'string', 'min:10', 'max:3000'],
+        ], [
+            'name.required' => 'Please enter your name.',
+            'email.required' => 'Please enter your email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'interest.required' => 'Please select who you are so we can route your enquiry.',
+            'interest.in' => 'Please select one of the listed enquiry types.',
+            'message.required' => 'Please tell us what you need.',
+            'message.min' => 'Please enter a message with at least :min characters.',
         ]);
 
-        logger('[AvianEdu contact] '.json_encode($validated));
+        $interests = [
+            'institution' => 'School / educational institution',
+            'educator' => 'Online educator / content creator',
+            'competition' => 'Competition / Olympiad organiser',
+            'publisher' => 'Publisher / ed-tech platform',
+            'other' => 'Other enquiry',
+        ];
+
+        Enquiry::create([
+            'page_key' => 'contact',
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'organization' => $validated['org'] ?? null,
+            'phone' => $validated['phone'] ?? null,
+            'interest' => $validated['interest'],
+            'subject' => $interests[$validated['interest']],
+            'message' => $validated['message'],
+            'status' => 'open',
+        ]);
 
         return redirect()
             ->route('contact')

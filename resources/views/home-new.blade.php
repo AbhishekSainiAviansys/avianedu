@@ -1,4 +1,19 @@
 
+<style>
+    .advertisement-section {
+        margin: 24px 0;
+        padding: 24px;
+        background: var(--bg2);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+    }
+    .ad-wrapper {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+</style>
+
 <section class="hero-section">
     <div class="container hero-grid">
         <div class="hero-content">
@@ -97,6 +112,19 @@
         </div>
     </div>
 </section>
+
+        <!-- Advertisement Section Under Header -->
+        @if($homePage && $homePage->sections()->where('section_key', 'advertisement')->where('is_visible', true)->exists())
+            @foreach($homePage->sections()->where('section_key', 'advertisement')->where('is_visible', true)->get() as $adSection)
+                <div class="advertisement-section">
+                    <div class="container">
+                        <div class="ad-wrapper">
+                            {!! $adSection->html_content !!}
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        @endif
 
 <!-- STUDY MATERIALS -->
 <section class="section section--tint" id="study-materials">

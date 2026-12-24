@@ -2,73 +2,39 @@
     <div class="container">
         <div class="footer-grid">
             <div class="footer-about">
-                <a class="brand" href="{{ route('home') }}" aria-label="AvianEdu home">
-                    @include('partials.logo')
-                </a>
-                <p>Research-led study material, mock papers, test series and student accessories — crafted by educators and engineers, supplied to institutions, online educators and competition organisers.</p>
-                <span class="footer-badge"><i data-lucide="shield-check"></i> A venture of Aviansys Technologies</span>
-
+                <a class="brand" href="{{ route('home') }}" aria-label="AvianEdu home">@include('partials.logo')</a>
+                <p>{{ $footer->about_text }}</p>
+                @if($footer->badge_text)<span class="footer-badge"><i data-lucide="shield-check"></i> {{ $footer->badge_text }}</span>@endif
                 <div class="socials">
-                    <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
-                    <a href="#" aria-label="YouTube"><i data-lucide="youtube"></i></a>
-                    <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
-                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    @foreach(['linkedin' => 'linkedin', 'youtube' => 'youtube', 'facebook' => 'facebook', 'instagram' => 'instagram'] as $key => $icon)
+                        @if($footer->{$key.'_url'})<a href="{{ $footer->{$key.'_url'} }}" aria-label="{{ ucfirst($key) }}" target="_blank" rel="noopener"><i data-lucide="{{ $icon }}"></i></a>@endif
+                    @endforeach
                 </div>
             </div>
-
-            <div>
-                <h4>Company</h4>
-                <ul class="footer-links">
-                    <li><a href="{{ route('home') }}">Home</a></li>
-                    <li><a href="{{ route('about') }}">About Us</a></li>
-                    <li><a href="{{ route('creators') }}">Creators &amp; Guides</a></li>
-                    <li><a href="{{ route('domains') }}">Domains</a></li>
-                    <li><a href="{{ route('services') }}">Services</a></li>
-                    <li><a href="{{ route('careers') }}">Careers</a></li>
-                    <li><a href="{{ route('contact') }}">Contact Us</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4>What we make</h4>
-                <ul class="footer-links">
-                    <li><a href="{{ route('services') }}#study-material">Study material &amp; workbooks</a></li>
-                    <li><a href="{{ route('services') }}#mock-papers">Mock papers &amp; test series</a></li>
-                    <li><a href="{{ route('services') }}#accessories">Student accessories</a></li>
-                    <li><a href="{{ route('services') }}#licensing">Content licensing</a></li>
-                    <li><a href="{{ route('services') }}#consulting">Assessment consulting</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4>Connect with us</h4>
-                <ul class="footer-contact">
-                    <li>
-                        <span class="ib"><i data-lucide="mail"></i></span>
-                        <!-- <span><b>Email</b><a href="mailto:contact@aviansys-tech.com">contact@aviansys-tech.com</a></span> -->
-                    </li>
-                    <li>
-                        <span class="ib"><i data-lucide="phone"></i></span>
-                        <!-- <span><b>Phone</b><a href="tel:+91 8630172681">+91 86301 72681</a></span> -->
-                    </li>
-                    <li>
-                        <span class="ib"><i data-lucide="map-pin"></i></span>
-                        <span><b>Studio</b>Aviansys Technologies, India</span>
-                    </li>
-                    <li>
-                        <span class="ib"><i data-lucide="clock-3"></i></span>
-                        <span><b>Hours</b>Mon – Sat · 9:30 am – 6:30 pm IST</span>
-                    </li>
-                </ul>
-            </div>
+            <div><h4>Company</h4><ul class="footer-links">
+                @foreach(preg_split('/\r?\n/', (string) $footer->company_links) as $line)
+                    @php($parts = explode('|', $line, 2))
+                    @if(count($parts) === 2 && trim($parts[0]) !== '')<li><a href="{{ trim($parts[1]) }}">{{ trim($parts[0]) }}</a></li>@endif
+                @endforeach
+            </ul></div>
+            <div><h4>What we make</h4><ul class="footer-links">
+                @foreach(preg_split('/\r?\n/', (string) $footer->product_links) as $line)
+                    @php($parts = explode('|', $line, 2))
+                    @if(count($parts) === 2 && trim($parts[0]) !== '')<li><a href="{{ trim($parts[1]) }}">{{ trim($parts[0]) }}</a></li>@endif
+                @endforeach
+            </ul></div>
+            <div><h4>Connect with us</h4><ul class="footer-contact">
+                @if($footer->email)<li><span class="ib"><i data-lucide="mail"></i></span><span><b>Email</b><a href="mailto:{{ $footer->email }}">{{ $footer->email }}</a></span></li>@endif
+                @if($footer->phone)<li><span class="ib"><i data-lucide="phone"></i></span><span><b>Phone</b><a href="tel:{{ preg_replace('/[^+\d]/', '', $footer->phone) }}">{{ $footer->phone }}</a></span></li>@endif
+                @if($footer->address)<li><span class="ib"><i data-lucide="map-pin"></i></span><span><b>Studio</b>{{ $footer->address }}</span></li>@endif
+                @if($footer->hours)<li><span class="ib"><i data-lucide="clock-3"></i></span><span><b>Hours</b>{{ $footer->hours }}</span></li>@endif
+            </ul></div>
         </div>
-
-        <div class="footer-bottom">
-            <span>&copy; {{ date('Y') }} AvianEdu &middot; Aviansys Technologies Private Limited. All rights reserved.</span>
+        <div class="footer-bottom"><span>&copy; {{ date('Y') }} {{ $footer->copyright_text }}</span>
             <div class="legal-links">
-                <a href="{{ route('terms') }}">Terms &amp; Conditions</a>
-                <a href="{{ route('privacy') }}">Privacy Policy</a>
-                <a href="{{ route('returns') }}">Return Policy</a>
+                @if($footer->terms_url)<a href="{{ $footer->terms_url }}">Terms &amp; Conditions</a>@endif
+                @if($footer->privacy_url)<a href="{{ $footer->privacy_url }}">Privacy Policy</a>@endif
+                @if($footer->returns_url)<a href="{{ $footer->returns_url }}">Return Policy</a>@endif
             </div>
         </div>
     </div>

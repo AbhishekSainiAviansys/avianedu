@@ -83,6 +83,40 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Settings routes
         Route::get('/settings', [AdminController::class, 'settings'])->name('settings.index');
         Route::post('/settings', [AdminController::class, 'updateSettings'])->name('settings.update');
+        Route::get('/footer', [AdminController::class, 'footerSettings'])->name('footer');
+        Route::put('/footer', [AdminController::class, 'updateFooter'])->name('footer.update');
+
+        // New sidebar menu routes
+        Route::get('/about-us', [AdminController::class, 'aboutUs'])->name('about-us');
+        Route::get('/services', [AdminController::class, 'services'])->name('services');
+        Route::get('/contact-us', [AdminController::class, 'contactUs'])->name('contact-us');
+        Route::get('/what-we-make', [AdminController::class, 'whatWeMake'])->name('what-we-make');
+        Route::get('/study-material-workbooks', [AdminController::class, 'studyMaterialWorkbooks'])->name('study-material-workbooks');
+        Route::get('/mock-papers-test-series', [AdminController::class, 'mockPapersTestSeries'])->name('mock-papers-test-series');
+        Route::get('/content-licensing', [AdminController::class, 'contentLicensing'])->name('content-licensing');
+        Route::get('/assessment-consulting', [AdminController::class, 'assessmentConsulting'])->name('assessment-consulting');
+        Route::get('/terms-conditions', [AdminController::class, 'termsConditions'])->name('terms-conditions');
+        Route::get('/privacy-policy', [AdminController::class, 'privacyPolicy'])->name('privacy-policy');
+        Route::get('/return-policy', [AdminController::class, 'returnPolicy'])->name('return-policy');
+        Route::put('/about-us', [AdminController::class, 'updateAboutUs'])->name('update-about-us');
+        Route::put('/services', [AdminController::class, 'updateServices'])->name('update-services');
+        Route::put('/contact-us', [AdminController::class, 'updateContactUs'])->name('update-contact-us');
+        Route::put('/what-we-make', [AdminController::class, 'updateWhatWeMake'])->name('update-what-we-make');
+        Route::put('/study-material-workbooks', [AdminController::class, 'updateStudyMaterialWorkbooks'])->name('update-study-material-workbooks');
+        Route::put('/mock-papers-test-series', [AdminController::class, 'updateMockPapersTestSeries'])->name('update-mock-papers-test-series');
+        Route::put('/content-licensing', [AdminController::class, 'updateContentLicensing'])->name('update-content-licensing');
+        Route::put('/assessment-consulting', [AdminController::class, 'updateAssessmentConsulting'])->name('update-assessment-consulting');
+        Route::put('/terms-conditions', [AdminController::class, 'updateTermsConditions'])->name('update-terms-conditions');
+        Route::put('/privacy-policy', [AdminController::class, 'updatePrivacyPolicy'])->name('update-privacy-policy');
+        Route::put('/return-policy', [AdminController::class, 'updateReturnPolicy'])->name('update-return-policy');
+
+        // Contact page routes
+        Route::get('/contact-page', [AdminController::class, 'contactPage'])->name('contact-page');
+        Route::put('/contact-page', [AdminController::class, 'updateContactPage'])->name('contact-page.update');
+
+        // Enquiries route
+        Route::get('/enquiries', [AdminController::class, 'enquiries'])->name('enquiries');
+        Route::put('/enquiries/{enquiry}/close', [AdminController::class, 'closeEnquiry'])->name('enquiries.close');
     });
 });
 Route::get('/media/hero-video', [PageController::class, 'heroVideo'])->name('media.hero-video');
